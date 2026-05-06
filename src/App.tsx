@@ -36,13 +36,13 @@ interface SectionConfig {
 // --- Sub-components ---
 
 const Table = ({ headers, rows, highlightLast = false }: { headers: string[], rows: (string | number | React.ReactNode)[][], highlightLast?: boolean }) => (
-  <div className="overflow-x-auto rounded-xl border-4 border-zinc-950 dark:border-white bg-white dark:bg-zinc-900 shadow-2xl shadow-zinc-200/50 transition-colors">
-    <table className="w-full text-left text-sm md:text-base lg:text-lg border-collapse">
+  <div className="overflow-x-auto rounded-xl border-2 border-zinc-950 dark:border-white bg-white dark:bg-zinc-900 shadow-2xl shadow-zinc-200/50 transition-colors">
+    <table className="w-full text-left text-xs md:text-sm lg:text-base border-collapse">
       <thead className="bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 uppercase text-[10px] md:text-xs tracking-[0.2em]">
         <tr>
           {headers.map((h, i) => (
             <th key={i} className={cn(
-              "px-4 md:px-8 py-4 md:py-6 font-bold border-r border-white/20 dark:border-zinc-950/20 last:border-r-0",
+              "px-3 md:px-6 py-2 md:py-4 font-bold border-r border-white/20 dark:border-zinc-950/20 last:border-r-0",
               i === 0 ? "text-left" : "text-right"
             )}>
               {h}
@@ -58,7 +58,7 @@ const Table = ({ headers, rows, highlightLast = false }: { headers: string[], ro
           )}>
             {row.map((cell, j) => (
               <td key={j} className={cn(
-                "px-4 md:px-8 py-4 md:py-6 font-bold border-r-2 border-zinc-100 dark:border-zinc-800 last:border-r-0",
+                "px-3 md:px-6 py-2 md:py-4 font-bold border-r-2 border-zinc-100 dark:border-zinc-800 last:border-r-0",
                 j === 0 ? "text-left" : "text-right"
               )}>
                 {cell}
@@ -83,6 +83,7 @@ export default function App() {
   const [activeSection, setActiveSection] = useState(0);
   const [mounted, setMounted] = useState(false);
   const [theme, setTheme] = useState<'light' | 'dark'>('light');
+  const [onHover, setOnHover] = useState(false);
 
   // --- Static Data ---
   const CAPITAL_DATA = [
@@ -285,12 +286,12 @@ export default function App() {
       y: 2000,
       scale: 1,
       component: (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start w-full max-w-7xl px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-start w-full max-w-6xl px-4 lg:px-6">
           {/* Taller, Dominant Image Anchor with Sleeker Border & Radius */}
           <motion.div 
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
-            className="lg:col-span-6 relative aspect-[2/3] rounded-3xl overflow-hidden border-4 border-white dark:border-zinc-800 shadow-3xl bg-zinc-50 dark:bg-zinc-900 group order-2 lg:order-1 transition-colors"
+            className="relative aspect-[4/3] lg:aspect-[2/3] h-64 lg:h-auto max-h-300 rounded-2xl lg:rounded-3xl overflow-hidden border-2 lg:border-4 border-white dark:border-zinc-800 shadow-2xl lg:shadow-3xl bg-zinc-50 dark:bg-zinc-900 group order-2 lg:order-1 transition-colors"
           >
             <img src="/images/bags4.png" alt="Raw Materials" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-[5s]" />
             <div className="absolute inset-0 bg-gradient-to-t from-indigo-950/90 via-transparent to-transparent flex items-end p-12">
@@ -302,10 +303,10 @@ export default function App() {
           </motion.div>
 
           {/* Justification Ledger */}
-          <div className="lg:col-span-6 space-y-12 order-1 lg:order-2">
+          <div className="space-y-8 lg:space-y-12 order-1 lg:order-2">
             <div className="space-y-4 text-center lg:text-left">
-              <h2 className="text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase italic leading-none text-center lg:text-left">Denim <br /><span className="text-indigo-600">INPUTS</span></h2>
-              <p className="text-zinc-500 dark:text-zinc-400 text-2xl font-bold text-center lg:text-left">Every RWF justified by material necessity.</p>
+              <h2 className="text-4xl lg:text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase italic leading-none text-center lg:text-left">Denim <br /><span className="text-indigo-600">INPUTS</span></h2>
+              <p className="text-zinc-500 dark:text-zinc-400 text-lg lg:text-2xl font-bold text-center lg:text-left">Every RWF justified by material necessity.</p>
             </div>
             <Table 
               headers={['Required Material', 'Allocated Budget', 'Purpose']}
@@ -321,7 +322,7 @@ export default function App() {
               ]}
               highlightLast
             />
-            <div className="p-10 rounded-xl border-4 border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 shadow-xl italic text-2xl font-bold text-zinc-400 text-center transition-colors">
+            <div className="p-6 lg:p-10 rounded-xl border-2 lg:border-4 border-zinc-100 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 shadow-xl italic text-lg lg:text-2xl font-bold text-zinc-400 text-center transition-colors">
                "Sourcing high-quality textile waste ensures a premium end-product with minimal material overhead."
             </div>
           </div>
@@ -335,16 +336,16 @@ export default function App() {
       y: 2000,
       scale: 1,
       component: (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full max-w-6xl px-4 lg:px-6">
           <div className="space-y-8">
-            <h2 className="text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-none">Labour <br /><span className="text-indigo-600">LOGIC</span></h2>
-            <p className="text-2xl font-bold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto lg:mx-0 text-center lg:text-left">Professional manufacturing at a fixed cost-per-unit.</p>
-            <div className="p-8 rounded-xl bg-indigo-600 text-white shadow-2xl relative overflow-hidden group mx-auto lg:mx-0 max-w-md">
+            <h2 className="text-4xl lg:text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-none">Labour <br /><span className="text-indigo-600">LOGIC</span></h2>
+            <p className="text-lg lg:text-2xl font-bold text-zinc-500 dark:text-zinc-400 max-w-md mx-auto lg:mx-0 text-center lg:text-left">Professional manufacturing at a fixed cost-per-unit.</p>
+            <div className="p-6 lg:p-8 rounded-xl bg-indigo-600 text-white shadow-2xl relative overflow-hidden group mx-auto lg:mx-0 max-w-md">
                <div className="absolute top-0 right-0 p-8 opacity-20 group-hover:scale-110 transition-transform">
                   <ShoppingBag size={120} />
                </div>
                <span className="text-xs font-black uppercase tracking-[0.3em] opacity-60">Unit Labour Cost</span>
-               <p className="text-6xl font-black">3,500 <span className="text-xl font-normal">RWF</span></p>
+               <p className="text-4xl lg:text-6xl font-black">3,500 <span className="text-lg lg:text-xl font-normal">RWF</span></p>
                <p className="text-sm font-bold mt-2 uppercase tracking-widest text-indigo-200">Fixed Tailor Agreement</p>
             </div>
           </div>
@@ -358,7 +359,7 @@ export default function App() {
               ]}
               highlightLast
             />
-            <div className="aspect-[4/3] rounded-xl overflow-hidden border-4 border-white dark:border-zinc-800 shadow-2xl bg-zinc-50 dark:bg-zinc-900 transition-colors">
+            <div className="aspect-[4/3] max-h-80 rounded-xl overflow-hidden border-2 lg:border-4 border-white dark:border-zinc-800 shadow-2xl bg-zinc-50 dark:bg-zinc-900 transition-colors">
                <img src="/images/bag.png" alt="Finished Product" className="w-full h-full object-contain p-8" />
             </div>
           </div>
@@ -372,15 +373,15 @@ export default function App() {
       y: 2000,
       scale: 1,
       component: (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-center w-full max-w-7xl px-6 text-center lg:text-left">
-          <div className="lg:col-span-6 space-y-10">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full max-w-6xl px-4 lg:px-6 text-center lg:text-left">
+          <div className="space-y-6 lg:space-y-10">
             <div className="space-y-4">
                <motion.div initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} className="inline-flex gap-4 items-center font-black text-[10px] tracking-[0.4em] text-emerald-500 uppercase">
                   <div className="h-0.5 w-12 bg-emerald-500" />
                   Portfolio 02 Introduction
                </motion.div>
-               <h2 className="text-8xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-[0.8] italic">Bio-Tech <br /><span className="text-emerald-500">STARTUP</span></h2>
-               <p className="text-3xl font-bold text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0">Industrial protein conversion using Black Soldier Fly larvae (BSFL).</p>
+               <h2 className="text-4xl lg:text-8xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-[0.8] italic">Bio-Tech <br /><span className="text-emerald-500">STARTUP</span></h2>
+               <p className="text-lg lg:text-3xl font-bold text-zinc-500 dark:text-zinc-400 max-w-xl mx-auto lg:mx-0">Industrial protein conversion using Black Soldier Fly larvae (BSFL).</p>
             </div>
             <div className="space-y-4">
                {["Utilizes 100% Organic Waste", "High-Demand Agricultural Feed", "Zero-Cost Substrate Sourcing"].map((feat) => (
@@ -396,7 +397,7 @@ export default function App() {
           <motion.div 
             initial={{ opacity: 0, scale: 0.9, x: 50 }}
             whileInView={{ opacity: 1, scale: 1, x: 0 }}
-            className="lg:col-span-6 relative aspect-[3/4] rounded-3xl overflow-hidden border-4 border-white dark:border-zinc-800 shadow-[0_60px_120px_rgba(0,0,0,0.4)] bg-zinc-950 max-h-[85vh] w-full transition-colors"
+            className="relative aspect-[4/3] lg:aspect-[3/4] h-64 lg:h-auto max-h-96 lg:max-h-[85vh] rounded-2xl lg:rounded-3xl overflow-hidden border-2 lg:border-4 border-white dark:border-zinc-800 shadow-[0_60px_120px_rgba(0,0,0,0.4)] bg-zinc-950 w-full transition-colors"
           >
              <video src="/images/bsfl-farming.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover filter contrast-125 brightness-75" />
              <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-transparent to-transparent" />
@@ -498,16 +499,16 @@ export default function App() {
       y: 4500,
       scale: 1,
       component: (
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center w-full max-w-7xl px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center w-full max-w-6xl px-4 lg:px-6">
           <div className="space-y-8 text-center lg:text-left">
-            <h2 className="text-8xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-none text-center lg:text-left">Income <br /><span className="text-emerald-500">SHIFT</span></h2>
+            <h2 className="text-4xl lg:text-8xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase leading-none text-center lg:text-left">Income <br /><span className="text-emerald-500">SHIFT</span></h2>
             <div className="p-8 rounded-xl bg-emerald-500 text-white shadow-2xl flex items-center gap-8 justify-center lg:justify-start">
                <div className="w-20 h-20 rounded-xl bg-white/20 flex items-center justify-center shadow-lg">
                   <TrendingUp size={40} strokeWidth={3} />
                </div>
                <div>
                   <p className="text-xs font-black uppercase tracking-widest opacity-60">Revenue Expansion</p>
-                  <p className="text-5xl font-black">+333% Growth</p>
+                  <p className="text-3xl lg:text-5xl font-black">+333% Growth</p>
                </div>
             </div>
           </div>
@@ -531,10 +532,10 @@ export default function App() {
       y: 4500,
       scale: 1,
       component: (
-        <div className="w-full max-w-5xl space-y-12 px-6">
+        <div className="w-full max-w-4xl lg:max-w-5xl space-y-8 lg:space-y-12 px-4 lg:px-6">
           <div className="space-y-4">
-            <h2 className="text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase italic text-center lg:text-left">Revised <span className="text-emerald-500">BUDGET</span></h2>
-            <p className="text-zinc-500 dark:text-zinc-400 text-2xl font-bold text-center lg:text-left">Optimized expenditure to ensure maximum compounding of surplus.</p>
+            <h2 className="text-4xl lg:text-7xl font-black text-zinc-950 dark:text-white tracking-tighter uppercase italic text-center lg:text-left">Revised <span className="text-emerald-500">BUDGET</span></h2>
+            <p className="text-zinc-500 dark:text-zinc-400 text-lg lg:text-2xl font-bold text-center lg:text-left">Optimized expenditure to ensure maximum compounding of surplus.</p>
           </div>
           <Table 
             headers={['Budget Category', 'Strategic Allocation', 'Amount (RWF)']}
@@ -639,8 +640,9 @@ export default function App() {
       </div>
 
       {/* Discreet Navigation UI */}
-      <nav className="fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex flex-col items-end gap-3 pointer-events-none">
+      <nav className='fixed bottom-6 right-6 md:bottom-10 md:right-10 z-50 flex flex-col items-end gap-3 pointer-events-none'>
         <div className="flex items-center gap-2 bg-white/40 dark:bg-zinc-900/40 backdrop-blur-xl border border-white/20 dark:border-zinc-800 p-2 rounded-2xl shadow-2xl pointer-events-auto group">
+{onHover === true && ( <div>
           <button 
             onClick={prev}
             className="p-3 rounded-xl bg-zinc-950/5 dark:bg-white/5 hover:bg-zinc-950 dark:hover:bg-white text-zinc-500 hover:text-white dark:hover:text-zinc-950 transition-all active:scale-90"
@@ -658,6 +660,19 @@ export default function App() {
             <span>{activeSection === sections.length - 1 ? 'RESTART' : 'NEXT'}</span>
             <ArrowRight className="w-4 h-4 md:w-5 md:h-5" strokeWidth={3} />
           </button>
+      </div>)
+}
+       
+          
+          <div>
+          <button 
+            onClick={next}
+            className="flex items-center gap-3 font-black text-[10px] md:text-xs uppercase tracking-[0.2em] bg-zinc-950 dark:bg-white text-white dark:text-zinc-950 px-5 md:px-8 py-3 md:py-4 rounded-xl hover:bg-emerald-500 transition-all active:scale-95 shadow-lg shadow-zinc-950/10"
+          >
+            <span>{activeSection === sections.length - 1 ? 'RESTART' : 'NEXT'}</span>
+            <ArrowRight className="w-4 h-4 md:w-5 md:h-5" strokeWidth={3} />
+          </button>
+          </div>
         </div>
 
         {/* Minimal Progress Indicator */}
@@ -695,7 +710,7 @@ export default function App() {
             animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: -10, filter: 'blur(10px)' }}
             transition={{ duration: 0.5, ease: "easeOut" }}
-            className="text-2xl md:text-4xl lg:text-5xl font-black text-zinc-950 dark:text-white tracking-tighter leading-none mt-1 md:mt-2 uppercase italic drop-shadow-sm bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 dark:border-zinc-800"
+            className="text-sm md:text-lg lg:text-2xl font-black text-zinc-950 dark:text-white tracking-tighter leading-none mt-1 md:mt-2 uppercase italic drop-shadow-sm bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md px-4 py-2 rounded-2xl border border-white/20 dark:border-zinc-800"
           >
             {currentSection.title}
           </motion.h1>
@@ -711,11 +726,7 @@ export default function App() {
            {theme === 'light' ? <Moon size={24} /> : <Sun size={24} />}
          </button>
          
-         <div className="bg-white/40 dark:bg-zinc-900/40 backdrop-blur-md px-4 py-3 rounded-2xl border border-white/20 dark:border-zinc-800 shadow-sm text-right">
-           <span className="block text-[10px] md:text-[12px] text-zinc-500 dark:text-zinc-400 font-black tracking-[0.3em] md:tracking-[0.5em] uppercase">CONFIDENTIAL</span>
-           <span className="block text-sm md:text-xl font-black text-zinc-950 dark:text-white uppercase tracking-tighter leading-none italic">INVESTOR // RCA 26</span>
-         </div>
-      </div>
+        </div>
 
       {/* Prezi Stage */}
       <motion.main 
@@ -761,11 +772,16 @@ export default function App() {
 
       {/* Footnote */}
       <div className="fixed bottom-16 left-16 z-50 hidden lg:flex items-center gap-6 text-[12px] font-black text-zinc-500 dark:text-zinc-400 uppercase tracking-[0.4em] pointer-events-none">
-         <div className="flex gap-3">
+        {activeSection === 0 &&(
+          <>
+           <div className="flex gap-3">
             <span className="px-4 py-2 bg-white dark:bg-zinc-900 border-2 border-zinc-100 dark:border-zinc-800 text-zinc-400 rounded-2xl shadow-sm">SPACE</span>
             <span className="px-4 py-2 bg-white dark:bg-zinc-900 border-2 border-zinc-100 dark:border-zinc-800 text-zinc-400 rounded-2xl shadow-sm">ARROWS</span>
          </div>
          <span>CONTROLS READY</span>
+          </>
+       )}
+         
       </div>
 
     </div>
